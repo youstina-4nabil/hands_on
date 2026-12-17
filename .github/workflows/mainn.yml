@@ -1,0 +1,19 @@
+name: Run automated tests
+on:
+  pull_request:
+    branches:
+      - main
+jobs:
+  TestJob:
+    runs-on: ubuntu-latest
+    steps:
+   
+      - name: Checkout project sources
+        uses: actions/checkout@v4
+
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v2
+
+    
+      - name: Run Test with Gradle Wrapper
+        run: ./gradlew test
